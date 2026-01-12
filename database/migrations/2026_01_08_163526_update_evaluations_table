@@ -1,0 +1,43 @@
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+use Illuminate\Support\Facades\DB;
+
+return new class extends Migration
+{
+    /**
+     * Run the migrations.
+     */
+    public function up(): void
+    {
+        // Increase the length of the 'type' column from VARCHAR(50) to VARCHAR(100)
+        // Also add 'duree' column if missing
+        Schema::table('evaluations', function (Blueprint $table) {
+            // Check if duree column doesn't exist, add it
+            if (!Schema::hasColumn('evaluations', 'duree')) {
+                $table->integer('duree')->nullable()->after('max_note')->comment('Durée de l\'évaluation en minutes');
+            }
+        });
+
+        // Update the type column size using raw SQL
+        DB::statement('ALTER TABLE evaluations MODIFY COLUMN type VARCHAR(100) NULL');
+    }
+
+    /**
+     * Reverse the migrations.
+     */
+    public function down(): void
+    {
+        // Revert the type column to original size
+        DB::statement('ALTER TABLE evaluations MODIFY COLUMN type VARCHAR(50) NULL');
+
+        // Remove the duree column if it was added
+        Schema::table('evaluations', function (Blueprint $table) {
+            if (Schema::hasColumn('evaluations', 'duree')) {
+                $table->dropColumn('duree');
+            }
+        });
+    }
+};

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>Test HTML Direct</title>
+    <style>
+        body { 
+            font-family: Arial; 
+            padding: 20px; 
+            background: #f5f5f5;
+        }
+        .box { 
+            background: white; 
+            padding: 20px; 
+            margin: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+    </style>
+</head>
+<body>
+    <div class="box">
+        <h1>🎯 Test HTML Direct</h1>
+        <p>Si vous voyez ceci, le serveur web fonctionne!</p>
+        
+        <h3>Test de chargement des assets React:</h3>
+        <div id="app"></div>
+        <p id="status">Chargement...</p>
+        
+        <h3>Console du navigateur:</h3>
+        <p>Ouvrez la console (F12) pour voir les messages</p>
+    </div>
+    
+    <link rel="stylesheet" href="/build/assets/app-BKipaI2n.css">
+    <script type="module" src="/build/assets/app-C1UtSb6J.js"></script>
+    
+    <script>
+        console.log('=== TEST HTML DIRECT ===');
+        console.log('Page chargée');
+        console.log('Tentative de chargement:', '/build/assets/app-C1UtSb6J.js');
+        
+        window.addEventListener('error', function(e) {
+            console.error('ERREUR:', e);
+            document.getElementById('status').innerHTML = 
+                '<span style="color: red;">❌ Erreur: ' + e.message + '</span>';
+        }, true);
+        
+        setTimeout(function() {
+            const app = document.getElementById('app');
+            const status = document.getElementById('status');
+            
+            console.log('Vérification après 2s');
+            console.log('App element:', app);
+            console.log('App children:', app ? app.children.length : 'null');
+            
+            if (app && app.children.length > 0) {
+                status.innerHTML = '<span style="color: green;">✅ React fonctionne!</span>';
+            } else {
+                status.innerHTML = '<span style="color: orange;">⚠️ React ne s\'est pas monté</span>';
+            }
+        }, 2000);
+    </script>
+</body>
+</html>
