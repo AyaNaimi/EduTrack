@@ -1,12 +1,28 @@
 @extends('layouts.dashboard')
 
-@section('page-title', 'Gestion des Notes')
-@section('page-description', 'Consulter et gérer les notes des élèves')
+@section('title', 'Notes - EduTrack')
+
+@section('page-title')
+<div class="flex items-center gap-3">
+    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-500 to-purple-500
+                flex items-center justify-center shadow-lg shadow-indigo-500/30
+                ring-1 ring-white/40">
+        <i class="ph ph-exam text-white text-xl"></i>
+    </div>
+    <span class="font-semibold text-white font-jakarta">Gestion des Notes</span>
+</div>
+@endsection
 
 @section('content')
-<div class="space-y-6">
+<div class="space-y-6 animate-on-scroll">
     <!-- Filtres -->
-    <div class="bg-white rounded-lg shadow-md p-6">
+    <div class="glass-panel rounded-2xl shadow-sm border border-white/5 p-6">
+        <div class="flex items-center justify-between mb-4">
+            <h3 class="text-lg font-semibold text-white font-jakarta flex items-center gap-2">
+                <i class="ph ph-funnel text-xl"></i>
+                Filtres de Recherche
+            </h3>
+        </div>
         <form method="GET" action="{{ route('notes.index') }}" class="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-5 gap-4">
             @php
                 $user = auth()->user();
@@ -15,8 +31,8 @@
 
             @if($isTeacher)
                 <div>
-                    <label for="classe_id" class="block text-sm font-medium text-gray-700 mb-2">Classe</label>
-                    <select name="classe_id" id="classe_id" class="w-full rounded-lg border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500">
+                    <label for="classe_id" class="block text-sm font-medium text-slate-400 mb-2">Classe</label>
+                    <select name="classe_id" id="classe_id" class="w-full rounded-xl border-0 bg-white/5 text-white ring-1 ring-white/10 focus:ring-2 focus:ring-indigo-500 transition-all">
                         <option value="">Toutes les classes</option>
                         @foreach($classes ?? [] as $classe)
                             <option value="{{ $classe->id }}" {{ request('classe_id') == $classe->id ? 'selected' : '' }}>
@@ -28,8 +44,8 @@
             @endif
 
             <div>
-                <label for="matiere_id" class="block text-sm font-medium text-gray-700 mb-2">Matière</label>
-                <select name="matiere_id" id="matiere_id" class="w-full rounded-lg border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500">
+                <label for="matiere_id" class="block text-sm font-medium text-slate-400 mb-2">Matière</label>
+                <select name="matiere_id" id="matiere_id" class="w-full rounded-xl border-0 bg-white/5 text-white ring-1 ring-white/10 focus:ring-2 focus:ring-indigo-500 transition-all">
                     <option value="">Toutes les matières</option>
                     @foreach($matieres as $matiere)
                         <option value="{{ $matiere->id }}" {{ request('matiere_id') == $matiere->id ? 'selected' : '' }}>
@@ -40,8 +56,8 @@
             </div>
 
             <div>
-                <label for="annee_scolaire_id" class="block text-sm font-medium text-gray-700 mb-2">Année scolaire</label>
-                <select name="annee_scolaire_id" id="annee_scolaire_id" class="w-full rounded-lg border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500">
+                <label for="annee_scolaire_id" class="block text-sm font-medium text-slate-400 mb-2">Année scolaire</label>
+                <select name="annee_scolaire_id" id="annee_scolaire_id" class="w-full rounded-xl border-0 bg-white/5 text-white ring-1 ring-white/10 focus:ring-2 focus:ring-indigo-500 transition-all">
                     <option value="">Toutes les années</option>
                     @foreach($annees as $annee)
                         <option value="{{ $annee->id }}" {{ request('annee_scolaire_id') == $annee->id ? 'selected' : '' }}>
@@ -52,8 +68,8 @@
             </div>
 
             <div>
-                <label for="periode" class="block text-sm font-medium text-gray-700 mb-2">Période</label>
-                <select name="periode" id="periode" class="w-full rounded-lg border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500">
+                <label for="periode" class="block text-sm font-medium text-slate-400 mb-2">Période</label>
+                <select name="periode" id="periode" class="w-full rounded-xl border-0 bg-white/5 text-white ring-1 ring-white/10 focus:ring-2 focus:ring-indigo-500 transition-all">
                     <option value="">Toutes les périodes</option>
                     <option value="semestre1" {{ request('periode') == 'semestre1' ? 'selected' : '' }}>Semestre 1</option>
                     <option value="semestre2" {{ request('periode') == 'semestre2' ? 'selected' : '' }}>Semestre 2</option>
@@ -81,12 +97,12 @@
             @endif
 
             <div class="flex items-end gap-2">
-                <button type="submit" class="flex-1 bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg transition duration-200 text-sm font-medium">
-                    <i class="fas fa-filter mr-2"></i>Filtrer
+                <button type="submit" class="flex-1 btn-primary px-4 py-2.5 rounded-xl text-sm font-medium hover-glow">
+                    <i class="ph ph-funnel mr-2"></i>Filtrer
                 </button>
                 @if(request()->hasAny(['matiere_id', 'classe_id', 'annee_scolaire_id', 'periode', 'niveau']))
-                    <a href="{{ route('notes.index') }}" class="bg-gray-500 hover:bg-gray-600 text-white px-4 py-2 rounded-lg transition duration-200 text-sm font-medium">
-                        <i class="fas fa-redo"></i>
+                    <a href="{{ route('notes.index') }}" class="bg-white/5 hover:bg-white/10 text-white px-4 py-2.5 rounded-xl transition duration-200 text-sm font-medium border border-white/10">
+                        <i class="ph ph-arrow-clockwise"></i>
                     </a>
                 @endif
             </div>
@@ -95,7 +111,7 @@
 
     <!-- Actions pour les professeurs -->
     @if($isTeacher)
-        <div class="bg-white rounded-lg shadow-md p-4">
+        <div class="glass-panel rounded-2xl shadow-sm border border-white/5 p-4">
             <div class="flex flex-wrap gap-3 justify-between items-center">
                 <div class="flex flex-wrap gap-3">
                     <a href="{{ route('notes.create.bulk') }}" class="inline-flex items-center px-4 py-2 bg-green-600 hover:bg-green-700 text-white rounded-lg transition duration-200 font-medium">

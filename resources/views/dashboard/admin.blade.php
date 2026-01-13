@@ -1,337 +1,275 @@
-@extends('app')
+@extends('layouts.dashboard')
 
 @section('title', 'Dashboard - EduTrack')
 
-@section('page-title')
-<div class="flex items-center gap-3">
-    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-500 to-blue-600 flex items-center justify-center shadow-lg shadow-blue-500/30">
-        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-white"><rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/></svg>
-    </div>
-    Dashboard
-</div>
-@endsection
-
-@section('page-description')
-Bienvenue dans EduTrack - Votre centre de gestion scolaire
-@endsection
-
-<style>
-    .glass-panel {
-        @apply bg-slate-900/40 backdrop-blur-xl border border-white/5;
-    }
-    .stat-card { 
-        transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1); 
-    }
-    .stat-card:hover { 
-        transform: translateY(-12px) scale(1.02);
-        border-color: rgba(255,255,255,0.15);
-        box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
-    }
-    .stat-card:hover .glow-effect { opacity: 1; }
-    .glow-effect { opacity: 0; transition: opacity 0.4s ease; }
-    .user-row { transition: all 0.2s ease; border-color: transparent; }
-    .user-row:hover { background: rgba(255,255,255,0.03); border-color: rgba(255,255,255,0.05); }
-    .quick-action-btn { transition: all 0.2s ease; }
-    .quick-action-btn:hover { transform: translateY(-2px) scale(1.02); }
-    .nav-card { transition: all 0.3s ease; }
-    .nav-card:hover { transform: translateY(-8px) scale(1.02); border-color: rgba(255,255,255,0.15); }
-    .nav-card:hover .nav-icon { transform: scale(1.1) rotate(5deg); }
-    .nav-icon { transition: all 0.3s ease; }
-    .activity-item { transition: all 0.3s ease; }
-    .activity-item:hover { transform: translateX(8px); background: rgba(255,255,255,0.03); }
-</style>
+@section('page-title', 'Dashboard')
+@section('page-description', 'Gérez facilement votre établissement scolaire')
 
 @section('content')
 <!-- Welcome Banner -->
-<div class="relative overflow-hidden bg-gradient-to-r from-blue-600 via-blue-500 to-indigo-600 rounded-[2.5rem] p-8 mb-8 text-white">
-    <div class="absolute top-0 right-0 w-80 h-80 bg-white/10 rounded-full -translate-y-1/2 translate-x-1/2 blur-3xl"></div>
-    <div class="absolute bottom-0 left-0 w-48 h-48 bg-white/10 rounded-full translate-y-1/2 -translate-x-1/2 blur-2xl"></div>
+<div class="relative overflow-hidden rounded-[2.5rem] p-8 mb-8 text-white group">
+    <div class="absolute inset-0 bg-gradient-to-r from-primary-600 via-primary-500 to-indigo-600 transition-all duration-500 group-hover:scale-105"></div>
+    <div class="absolute top-0 right-0 w-80 h-80 bg-white/10 rounded-full -translate-y-1/2 translate-x-1/2 blur-3xl mix-blend-overlay"></div>
+    <div class="absolute bottom-0 left-0 w-48 h-48 bg-white/10 rounded-full translate-y-1/2 -translate-x-1/2 blur-2xl mix-blend-overlay"></div>
+    
     <div class="relative z-10">
-        <h2 class="text-3xl font-black font-jakarta tracking-tight mb-3">Bonjour !</h2>
-        <p class="text-white/80 text-lg mb-6">Gérez facilement votre établissement scolaire</p>
-        <div class="flex flex-wrap gap-4">
-            <a href="{{ route('eleves.create') }}" class="inline-flex items-center px-6 py-3 bg-white/20 hover:bg-white/30 rounded-2xl backdrop-blur-sm transition-all text-sm font-black uppercase tracking-widest">
-                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mr-2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-                Nouvel Élève
-            </a>
-            <a href="{{ route('evaluations.create') }}" class="inline-flex items-center px-6 py-3 bg-white/20 hover:bg-white/30 rounded-2xl backdrop-blur-sm transition-all text-sm font-black uppercase tracking-widest">
-                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="mr-2"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/><path d="M12 18v-6"/><path d="M8 15l4 3 4-3"/></svg>
-                Nouvelle Évaluation
-            </a>
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
+            <div>
+                <h2 class="text-3xl font-bold tracking-tight mb-2">Bonjour, {{ auth()->user()->prenom ?? auth()->user()->name }} !</h2>
+                <p class="text-white/90 text-lg">Voici ce qui se passe dans votre établissement aujourd'hui.</p>
+            </div>
+            <div class="flex flex-wrap gap-3">
+                <a href="{{ route('eleves.create') }}" class="inline-flex items-center gap-2 px-5 py-3 bg-white/20 hover:bg-white/30 rounded-xl backdrop-blur-sm transition-all text-sm font-bold uppercase tracking-wide border border-white/10 shadow-lg shadow-black/5 hover:shadow-black/10 hover:-translate-y-0.5">
+                    <i class="ph ph-student text-lg"></i>
+                    Nouvel Élève
+                </a>
+                <a href="{{ route('evaluations.create') }}" class="inline-flex items-center gap-2 px-5 py-3 bg-white text-primary-600 hover:bg-white/90 rounded-xl backdrop-blur-sm transition-all text-sm font-bold uppercase tracking-wide shadow-lg shadow-black/5 hover:shadow-black/10 hover:-translate-y-0.5">
+                    <i class="ph ph-plus-circle text-lg"></i>
+                    Nouvelle Évaluation
+                </a>
+            </div>
         </div>
     </div>
 </div>
 
 <!-- Stats Grid -->
 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
-    <a href="{{ route('eleves.index') }}" class="stat-card glass-panel p-8 rounded-[2.5rem] relative overflow-hidden group cursor-pointer">
-        <!-- Gradient Glow Effect -->
-        <div class="absolute -top-20 -right-20 w-40 h-40 bg-blue-500 opacity-0 group-hover:opacity-[0.2] blur-[60px] transition-all duration-700 glow-effect"></div>
-        
-        <!-- Icon Container -->
-        <div class="relative mb-6">
-            <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-blue-500/20 to-blue-600/10 flex items-center justify-center border border-blue-500/20 group-hover:scale-110 group-hover:rotate-3 transition-all duration-300">
-                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-blue-400"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+    <!-- Total Élèves -->
+    <a href="{{ route('eleves.index') }}" class="relative group p-6 rounded-[2rem] bg-[#0f172a]/40 border border-white/5 backdrop-blur-xl hover:bg-[#0f172a]/60 transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl hover:shadow-primary-500/10">
+        <div class="flex justify-between items-start mb-4">
+            <div class="w-12 h-12 rounded-2xl bg-primary-500/20 flex items-center justify-center text-primary-400 group-hover:scale-110 transition-transform duration-300">
+                <i class="ph ph-student text-2xl"></i>
             </div>
-            <!-- Trend Badge -->
-            <div class="absolute -top-1 -right-1 flex items-center gap-1 px-2 py-1 bg-green-500/10 border border-green-500/20 rounded-full">
-                <svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-green-400"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></svg>
-                <span class="text-[9px] font-bold text-green-400 tracking-wide">+4.2%</span>
+            <div class="flex items-center gap-1 px-2 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20">
+                <i class="ph ph-trend-up text-emerald-400 text-xs"></i>
+                <span class="text-xs font-bold text-emerald-400">+4.2%</span>
             </div>
         </div>
-        
-        <!-- Label -->
-        <h4 class="text-[10px] font-bold text-slate-400 uppercase tracking-[0.35em] mb-3 opacity-80">Total Élèves</h4>
-        
-        <!-- Value -->
-        <div class="text-5xl font-black font-jakarta tracking-tight text-white">{{ $stats['eleves'] ?? 0 }}</div>
-        
-        <!-- Subtle bottom line -->
-        <div class="absolute bottom-0 left-8 right-8 h-px bg-gradient-to-r from-blue-500/50 to-transparent opacity-50"></div>
+        <div class="mb-2">
+            <h4 class="text-xs font-bold text-slate-400 uppercase tracking-wider">Total Élèves</h4>
+            <div class="text-3xl font-bold text-white mt-1 group-hover:text-primary-400 transition-colors">{{ $stats['eleves'] ?? 0 }}</div>
+        </div>
+        <div class="w-full bg-white/5 rounded-full h-1 mt-2 overflow-hidden">
+            <div class="bg-primary-500 h-1 rounded-full w-[70%] group-hover:w-[80%] transition-all duration-500"></div>
+        </div>
     </a>
 
-    <a href="{{ route('professeurs.index') }}" class="stat-card glass-panel p-8 rounded-[2.5rem] relative overflow-hidden group cursor-pointer">
-        <!-- Gradient Glow Effect -->
-        <div class="absolute -top-20 -right-20 w-40 h-40 bg-indigo-500 opacity-0 group-hover:opacity-[0.2] blur-[60px] transition-all duration-700 glow-effect"></div>
-        
-        <!-- Icon Container -->
-        <div class="relative mb-6">
-            <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-indigo-500/20 to-indigo-600/10 flex items-center justify-center border border-indigo-500/20 group-hover:scale-110 group-hover:rotate-3 transition-all duration-300">
-                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-indigo-400"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+    <!-- Professeurs -->
+    <a href="{{ route('professeurs.index') }}" class="relative group p-6 rounded-[2rem] bg-[#0f172a]/40 border border-white/5 backdrop-blur-xl hover:bg-[#0f172a]/60 transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl hover:shadow-accent-500/10">
+        <div class="flex justify-between items-start mb-4">
+            <div class="w-12 h-12 rounded-2xl bg-accent-500/20 flex items-center justify-center text-accent-400 group-hover:scale-110 transition-transform duration-300">
+                <i class="ph ph-chalkboard-teacher text-2xl"></i>
             </div>
-            <!-- Trend Badge -->
-            <div class="absolute -top-1 -right-1 flex items-center gap-1 px-2 py-1 bg-green-500/10 border border-green-500/20 rounded-full">
-                <svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-green-400"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></svg>
-                <span class="text-[9px] font-bold text-green-400 tracking-wide">+2.1%</span>
+            <div class="flex items-center gap-1 px-2 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20">
+                <i class="ph ph-trend-up text-emerald-400 text-xs"></i>
+                <span class="text-xs font-bold text-emerald-400">+2.1%</span>
             </div>
         </div>
-        
-        <!-- Label -->
-        <h4 class="text-[10px] font-bold text-slate-400 uppercase tracking-[0.35em] mb-3 opacity-80">Professeurs</h4>
-        
-        <!-- Value -->
-        <div class="text-5xl font-black font-jakarta tracking-tight text-white">{{ $stats['professeurs'] ?? 0 }}</div>
-        
-        <!-- Subtle bottom line -->
-        <div class="absolute bottom-0 left-8 right-8 h-px bg-gradient-to-r from-indigo-500/50 to-transparent opacity-50"></div>
+        <div class="mb-2">
+            <h4 class="text-xs font-bold text-slate-400 uppercase tracking-wider">Professeurs</h4>
+            <div class="text-3xl font-bold text-white mt-1 group-hover:text-accent-400 transition-colors">{{ $stats['professeurs'] ?? 0 }}</div>
+        </div>
+        <div class="w-full bg-white/5 rounded-full h-1 mt-2 overflow-hidden">
+            <div class="bg-accent-500 h-1 rounded-full w-[60%] group-hover:w-[75%] transition-all duration-500"></div>
+        </div>
     </a>
 
-    <a href="{{ route('classes.index') }}" class="stat-card glass-panel p-8 rounded-[2.5rem] relative overflow-hidden group cursor-pointer">
-        <!-- Gradient Glow Effect -->
-        <div class="absolute -top-20 -right-20 w-40 h-40 bg-emerald-500 opacity-0 group-hover:opacity-[0.2] blur-[60px] transition-all duration-700 glow-effect"></div>
-        
-        <!-- Icon Container -->
-        <div class="relative mb-6">
-            <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-emerald-500/20 to-emerald-600/10 flex items-center justify-center border border-emerald-500/20 group-hover:scale-110 group-hover:rotate-3 transition-all duration-300">
-                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-emerald-400"><rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/></svg>
+    <!-- Classes -->
+    <a href="{{ route('classes.index') }}" class="relative group p-6 rounded-[2rem] bg-[#0f172a]/40 border border-white/5 backdrop-blur-xl hover:bg-[#0f172a]/60 transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl hover:shadow-amber-500/10">
+        <div class="flex justify-between items-start mb-4">
+            <div class="w-12 h-12 rounded-2xl bg-amber-500/20 flex items-center justify-center text-amber-400 group-hover:scale-110 transition-transform duration-300">
+                <i class="ph ph-buildings text-2xl"></i>
             </div>
-            <!-- Trend Badge -->
-            <div class="absolute -top-1 -right-1 flex items-center gap-1 px-2 py-1 bg-green-500/10 border border-green-500/20 rounded-full">
-                <svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-green-400"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></svg>
-                <span class="text-[9px] font-bold text-green-400 tracking-wide">+1.5%</span>
+            <div class="flex items-center gap-1 px-2 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20">
+                <i class="ph ph-trend-up text-emerald-400 text-xs"></i>
+                <span class="text-xs font-bold text-emerald-400">+1.5%</span>
             </div>
         </div>
-        
-        <!-- Label -->
-        <h4 class="text-[10px] font-bold text-slate-400 uppercase tracking-[0.35em] mb-3 opacity-80">Classes</h4>
-        
-        <!-- Value -->
-        <div class="text-5xl font-black font-jakarta tracking-tight text-white">{{ $stats['classes'] ?? 0 }}</div>
-        
-        <!-- Subtle bottom line -->
-        <div class="absolute bottom-0 left-8 right-8 h-px bg-gradient-to-r from-emerald-500/50 to-transparent opacity-50"></div>
+        <div class="mb-2">
+            <h4 class="text-xs font-bold text-slate-400 uppercase tracking-wider">Classes</h4>
+            <div class="text-3xl font-bold text-white mt-1 group-hover:text-amber-400 transition-colors">{{ $stats['classes'] ?? 0 }}</div>
+        </div>
+        <div class="w-full bg-white/5 rounded-full h-1 mt-2 overflow-hidden">
+            <div class="bg-amber-500 h-1 rounded-full w-[85%] group-hover:w-[90%] transition-all duration-500"></div>
+        </div>
     </a>
 
-    <a href="{{ route('evaluations.index') }}" class="stat-card glass-panel p-8 rounded-[2.5rem] relative overflow-hidden group cursor-pointer">
-        <!-- Gradient Glow Effect -->
-        <div class="absolute -top-20 -right-20 w-40 h-40 bg-amber-500 opacity-0 group-hover:opacity-[0.2] blur-[60px] transition-all duration-700 glow-effect"></div>
-        
-        <!-- Icon Container -->
-        <div class="relative mb-6">
-            <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-amber-500/20 to-amber-600/10 flex items-center justify-center border border-amber-500/20 group-hover:scale-110 group-hover:rotate-3 transition-all duration-300">
-                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-amber-400"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/><path d="M9 15h6"/><path d="M9 11h6"/></svg>
+    <!-- Évaluations -->
+    <a href="{{ route('evaluations.index') }}" class="relative group p-6 rounded-[2rem] bg-[#0f172a]/40 border border-white/5 backdrop-blur-xl hover:bg-[#0f172a]/60 transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl hover:shadow-red-500/10">
+        <div class="flex justify-between items-start mb-4">
+            <div class="w-12 h-12 rounded-2xl bg-red-500/20 flex items-center justify-center text-red-400 group-hover:scale-110 transition-transform duration-300">
+                <i class="ph ph-notebook text-2xl"></i>
             </div>
-            <!-- Trend Badge -->
-            <div class="absolute -top-1 -right-1 flex items-center gap-1 px-2 py-1 bg-orange-500/10 border border-orange-500/20 rounded-full">
-                <svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-orange-400"><path d="m19 12-7 7-7-7"/><path d="M12 5v14"/></svg>
-                <span class="text-[9px] font-bold text-orange-400 tracking-wide">-8%</span>
+            <div class="flex items-center gap-1 px-2 py-1 rounded-full bg-orange-500/10 border border-orange-500/20">
+                <i class="ph ph-trend-down text-orange-400 text-xs"></i>
+                <span class="text-xs font-bold text-orange-400">-3%</span>
             </div>
         </div>
-        
-        <!-- Label -->
-        <h4 class="text-[10px] font-bold text-slate-400 uppercase tracking-[0.35em] mb-3 opacity-80">Évaluations</h4>
-        
-        <!-- Value -->
-        <div class="text-5xl font-black font-jakarta tracking-tight text-white">{{ $stats['evaluations'] ?? 0 }}</div>
-        
-        <!-- Subtle bottom line -->
-        <div class="absolute bottom-0 left-8 right-8 h-px bg-gradient-to-r from-amber-500/50 to-transparent opacity-50"></div>
+        <div class="mb-2">
+            <h4 class="text-xs font-bold text-slate-400 uppercase tracking-wider">Évaluations</h4>
+            <div class="text-3xl font-bold text-white mt-1 group-hover:text-red-400 transition-colors">{{ $stats['evaluations'] ?? 0 }}</div>
+        </div>
+        <div class="w-full bg-white/5 rounded-full h-1 mt-2 overflow-hidden">
+            <div class="bg-red-500 h-1 rounded-full w-[45%] group-hover:w-[55%] transition-all duration-500"></div>
+        </div>
     </a>
 </div>
 
 <!-- Main Content Grid -->
-<div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-8">
-    <!-- Performance Chart -->
-    <div class="glass-panel p-10 rounded-[3rem] col-span-1 lg:col-span-2 relative overflow-hidden h-[400px]">
-        <div class="flex justify-between items-start mb-10">
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-8">
+    <!-- Performance Chart / Section -->
+    <div class="lg:col-span-2 group relative p-8 rounded-[2.5rem] bg-[#0f172a]/40 border border-white/5 backdrop-blur-xl overflow-hidden hover:bg-[#0f172a]/50 transition-colors">
+        <div class="flex justify-between items-center mb-8">
             <div>
-                <h4 class="text-xl font-black font-jakarta tracking-tight text-white">Croissance de l'Excellence</h4>
-                <p class="text-[10px] font-black text-slate-500 uppercase tracking-[0.3em]">Moyenne Générale vs Année N-1</p>
+                <h4 class="text-xl font-bold text-white tracking-tight">Performance Globale</h4>
+                <p class="text-sm font-medium text-slate-500">Moyenne générale par période</p>
             </div>
-            <div class="flex items-center gap-3">
-                <div class="px-4 py-2 bg-white/5 rounded-full text-[9px] font-black uppercase tracking-widest border border-white/5 text-slate-400">2023</div>
-                <div class="px-4 py-2 bg-blue-600 rounded-full text-[9px] font-black uppercase tracking-widest shadow-lg shadow-blue-600/20">2024</div>
+            <div class="flex gap-2">
+                <button class="px-4 py-2 rounded-xl bg-white/5 text-slate-400 text-xs font-bold uppercase hover:bg-white/10 transition-colors">2023</button>
+                <button class="px-4 py-2 rounded-xl bg-primary-600 text-white text-xs font-bold uppercase shadow-lg shadow-primary-500/20">2024</button>
             </div>
         </div>
-        <div class="relative w-full h-48 mt-12">
-            <svg class="w-full h-full overflow-visible" preserveAspectRatio="none">
+        
+        <!-- Simplified Chart Representation (SVG) -->
+        <div class="relative w-full h-64 mt-4 text-center items-center justify-center flex flex-col">
+            <!-- This would be a Chart.js canvas in a real scenario, keeping SVG for "design" purpose -->
+            <svg class="w-full h-full overflow-visible" preserveAspectRatio="none" viewBox="0 0 1200 300">
                 <defs>
-                    <linearGradient id="chartGradientAdmin" x1="0" y1="0" x2="0" y2="1">
-                        <stop offset="0%" stopColor="#3B82F6" stop-opacity="0.3" />
-                        <stop offset="100%" stop-color="#3B82F6" stop-opacity="0" />
+                    <linearGradient id="chartGradient" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stop-color="#0ea5e9" stop-opacity="0.3" />
+                        <stop offset="100%" stop-color="#0ea5e9" stop-opacity="0" />
                     </linearGradient>
                 </defs>
-                <path d="M0,100 Q150,20 300,80 T600,40 T900,10 L1200,60 L1200,200 L0,200 Z" fill="url(#chartGradientAdmin)" />
-                <path d="M0,100 Q150,20 300,80 T600,40 T900,10 L1200,60" stroke="#3B82F6" stroke-width="4" fill="none" stroke-linecap="round" />
-                <circle cx="300" cy="80" r="6" fill="#3B82F6" stroke="#0f172a" stroke-width="3" />
-                <circle cx="600" cy="40" r="6" fill="#3B82F6" stroke="#0f172a" stroke-width="3" />
-                <circle cx="900" cy="10" r="6" fill="#3B82F6" stroke="#0f172a" stroke-width="3" />
+                <path d="M0,250 Q200,100 400,180 T800,100 T1200,50 L1200,300 L0,300 Z" fill="url(#chartGradient)" />
+                <path d="M0,250 Q200,100 400,180 T800,100 T1200,50" stroke="#0ea5e9" stroke-width="4" fill="none" stroke-linecap="round" />
+                
+                <!-- Data Points -->
+                <circle cx="400" cy="180" r="6" class="fill-white stroke-primary-500 stroke-4 group-hover:scale-150 transition-transform duration-300" />
+                <circle cx="800" cy="100" r="6" class="fill-white stroke-primary-500 stroke-4 group-hover:scale-150 transition-transform duration-300 delay-100" />
+                <circle cx="1200" cy="50" r="6" class="fill-white stroke-primary-500 stroke-4 group-hover:scale-150 transition-transform duration-300 delay-200" />
             </svg>
-        </div>
-        <div class="flex justify-between mt-10 text-[9px] font-black text-slate-600 uppercase tracking-[0.4em]">
-            <span>Sept</span><span>Nov</span><span>Jan</span><span>Mar</span><span>Mai</span><span>Juil</span>
+            <div class="absolute bottom-4 left-0 right-0 flex justify-between px-4 text-xs font-bold text-slate-500 uppercase tracking-widest">
+                <span>Semestre 1</span>
+                <span>Semestre 2</span>
+                <span>Semestre 3</span>
+            </div>
         </div>
     </div>
 
-    <!-- Quick Actions -->
-    <div class="glass-panel p-10 rounded-[3rem] flex flex-col items-center justify-center text-center">
-        <div class="w-24 h-24 bg-blue-600/10 rounded-[2.5rem] flex items-center justify-center mb-8 border border-blue-500/20">
-            <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-blue-400"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+    <!-- Quick Actions List -->
+    <div class="lg:col-span-1 flex flex-col gap-6">
+        <div class="p-8 rounded-[2.5rem] bg-gradient-to-br from-[#0f172a]/80 to-[#0f172a]/40 border border-white/5 backdrop-blur-xl relative overflow-hidden group">
+            <div class="absolute top-0 right-0 p-8 opacity-10 group-hover:opacity-20 transition-opacity">
+                <i class="ph ph-lightning text-6xl text-amber-400"></i>
+            </div>
+            <h4 class="text-xl font-bold text-white mb-6 relative z-10">Actions Rapides</h4>
+            
+            <div class="space-y-3 relative z-10">
+                <a href="{{ route('bulletins.generate.form') }}" class="flex items-center gap-4 p-4 rounded-2xl bg-white/5 hover:bg-white/10 border border-white/5 hover:border-white/10 transition-all group/item">
+                    <div class="w-10 h-10 rounded-xl bg-amber-500/20 flex items-center justify-center text-amber-400 group-hover/item:scale-110 transition-transform">
+                        <i class="ph ph-printer text-xl"></i>
+                    </div>
+                    <div>
+                        <p class="font-bold text-sm text-white">Générer Bulletins</p>
+                        <p class="text-xs text-slate-500">Impression en masse</p>
+                    </div>
+                    <i class="ph ph-caret-right text-slate-500 ml-auto group-hover/item:text-white transition-colors"></i>
+                </a>
+                
+                <a href="{{ route('absences.index') }}" class="flex items-center gap-4 p-4 rounded-2xl bg-white/5 hover:bg-white/10 border border-white/5 hover:border-white/10 transition-all group/item">
+                    <div class="w-10 h-10 rounded-xl bg-red-500/20 flex items-center justify-center text-red-400 group-hover/item:scale-110 transition-transform">
+                        <i class="ph ph-calendar-x text-xl"></i>
+                    </div>
+                    <div>
+                        <p class="font-bold text-sm text-white">Gestion Absences</p>
+                        <p class="text-xs text-slate-500">Saisir ou justifier</p>
+                    </div>
+                    <i class="ph ph-caret-right text-slate-500 ml-auto group-hover/item:text-white transition-colors"></i>
+                </a>
+                
+                <a href="{{ route('messages.index') }}" class="flex items-center gap-4 p-4 rounded-2xl bg-white/5 hover:bg-white/10 border border-white/5 hover:border-white/10 transition-all group/item">
+                    <div class="w-10 h-10 rounded-xl bg-primary-500/20 flex items-center justify-center text-primary-400 group-hover/item:scale-110 transition-transform">
+                        <i class="ph ph-chat-circle-text text-xl"></i>
+                    </div>
+                    <div>
+                        <p class="font-bold text-sm text-white">Messagerie</p>
+                        <p class="text-xs text-slate-500">Contacter les parents</p>
+                    </div>
+                    <i class="ph ph-caret-right text-slate-500 ml-auto group-hover/item:text-white transition-colors"></i>
+                </a>
+            </div>
         </div>
-        <h4 class="text-2xl font-black font-jakarta tracking-tight text-white mb-4">Actions Rapides</h4>
-        <p class="text-slate-500 text-sm leading-relaxed mb-8 opacity-70">Accédez rapidement aux fonctionnalités les plus utilisées</p>
-        <a href="{{ route('bulletins.generate.form') }}" class="w-full py-4 bg-white text-[#0f172a] text-[10px] font-black uppercase tracking-widest rounded-2xl shadow-xl active:scale-95 transition-all">
-            Générer Bulletins
-        </a>
     </div>
 </div>
 
-<!-- Recent Activity Section -->
-<div class="glass-panel p-10 rounded-[3rem] mb-8">
-    <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between mb-10 gap-6">
-        <div>
-            <h4 class="text-2xl font-black font-jakarta tracking-tight text-white mb-1">Dernières Activités</h4>
-            <p class="text-[10px] font-black text-slate-500 uppercase tracking-[0.3em]">Flux en temps réel</p>
+<!-- Recent Activity & Navigation -->
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+    <!-- Recent Activity -->
+    <div class="p-8 rounded-[2.5rem] bg-[#0f172a]/40 border border-white/5 backdrop-blur-xl">
+        <div class="flex justify-between items-center mb-6">
+            <h4 class="text-xl font-bold text-white">Dernières Évaluations</h4>
+            <a href="{{ route('evaluations.index') }}" class="text-sm font-bold text-primary-400 hover:text-primary-300 transition-colors">Tout voir</a>
         </div>
-        <div class="flex items-center gap-4">
-            <a href="{{ route('evaluations.index') }}" class="quick-action-btn px-6 py-3 bg-white/5 hover:bg-white/10 rounded-2xl text-[10px] font-black uppercase tracking-widest flex items-center gap-3 border border-white/5">
-                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-                Filtrer
-            </a>
-            <a href="{{ route('eleves.create') }}" class="quick-action-btn px-6 py-3 bg-blue-600 rounded-2xl text-[10px] font-black uppercase tracking-widest flex items-center gap-3 shadow-lg shadow-blue-600/20">
-                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" x2="19" y1="8" y2="14"/><line x1="22" x2="16" y1="11" y2="11"/></svg>
-                Nouvel Élève
-            </a>
-        </div>
-    </div>
-    
-    <div class="space-y-2">
-        @if($recentEvaluations->count() > 0)
+        
+        <div class="space-y-4">
+        @if(isset($recentEvaluations) && $recentEvaluations->count() > 0)
             @foreach($recentEvaluations as $eval)
-                <div class="user-row flex items-center justify-between p-5 rounded-2xl cursor-default">
-                    <div class="flex items-center gap-5">
-                        <div class="w-12 h-12 rounded-full border-2 border-white/5 p-0.5 overflow-hidden">
-                            <div class="w-full h-full bg-gradient-to-br from-cyan-500 to-blue-600 rounded-full flex items-center justify-center">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/></svg>
-                            </div>
-                        </div>
-                        <div>
-                            <h5 class="text-sm font-black font-jakarta tracking-tight text-white">{{ $eval->titre }}</h5>
-                            <p class="text-[9px] font-bold text-slate-500 uppercase tracking-widest">{{ $eval->matiere->nom ?? 'N/A' }} • {{ $eval->classe->nom ?? 'N/A' }}</p>
-                        </div>
+                <div class="flex items-center gap-4 p-4 rounded-2xl bg-white/5 hover:bg-white/10 transition-colors group">
+                    <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-primary-500 to-indigo-600 flex items-center justify-center text-white font-bold shadow-lg shadow-primary-500/20 group-hover:scale-105 transition-transform">
+                        {{ strtoupper(substr($eval->matiere->nom ?? 'M', 0, 2)) }}
                     </div>
-                    <div class="flex items-center gap-12">
-                        <div class="text-right hidden md:block">
-                            <p class="text-[9px] font-black text-slate-500 uppercase tracking-widest mb-1">Date</p>
-                            <p class="text-sm font-black font-jakarta text-blue-400">{{ $eval->date_evaluation->format('d/m/Y') }}</p>
-                        </div>
-                        <span class="px-4 py-1.5 bg-green-500/10 text-green-400 text-[9px] font-black uppercase tracking-widest rounded-full border border-green-500/10">
-                            {{ $eval->date_evaluation->diffForHumans() }}
-                        </span>
+                    <div class="flex-1 min-w-0">
+                        <h5 class="font-bold text-white truncate">{{ $eval->titre }}</h5>
+                        <p class="text-xs text-slate-500 font-medium">{{ $eval->classe->nom ?? 'Classe inconnue' }} • {{ $eval->matiere->nom ?? 'Matière' }}</p>
+                    </div>
+                    <div class="text-right">
+                        <span class="block text-xs font-bold text-slate-400">{{ $eval->date_evaluation ? $eval->date_evaluation->format('d/m') : 'N/A' }}</span>
+                        <span class="inline-block mt-1 px-2 py-0.5 rounded text-[10px] font-bold bg-green-500/20 text-green-400">{{ $eval->date_evaluation ? $eval->date_evaluation->diffForHumans() : '' }}</span>
                     </div>
                 </div>
             @endforeach
         @else
-            <div class="text-center py-12">
-                <div class="w-20 h-20 mx-auto mb-4 rounded-[2.5rem] bg-white/5 flex items-center justify-center border border-white/5">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-slate-600"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/></svg>
-                </div>
-                <p class="text-slate-500 text-sm">Aucune évaluation récente</p>
+            <div class="text-center py-10">
+                <i class="ph ph-coffee text-4xl text-slate-600 mb-3"></i>
+                <p class="text-slate-500">Aucune évaluation récente.</p>
             </div>
         @endif
+        </div>
     </div>
-</div>
 
-<!-- Navigation Cards -->
-<div class="grid grid-cols-2 md:grid-cols-4 gap-6">
-    <a href="{{ route('bulletins.index') }}" class="nav-card glass-panel p-8 rounded-[2.5rem] text-center relative overflow-hidden group cursor-pointer">
-        <!-- Animated Gradient Border -->
-        <div class="absolute inset-0 rounded-[2.5rem] bg-gradient-to-r from-blue-500 via-cyan-500 to-blue-500 opacity-0 group-hover:opacity-20 transition-opacity duration-500"></div>
-        <div class="absolute top-0 left-1/2 -translate-x-1/2 w-3/4 h-px bg-gradient-to-r from-transparent via-blue-500 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
-        
-        <!-- Icon -->
-        <div class="nav-icon relative w-16 h-16 mx-auto mb-5 rounded-[1.5rem] bg-gradient-to-br from-blue-500/15 to-blue-600/5 flex items-center justify-center border border-blue-500/20">
-            <div class="absolute inset-0 rounded-[1.5rem] bg-gradient-to-br from-blue-500/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
-            <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-blue-400 relative z-10"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/><line x1="16" x2="8" y1="13" y2="13"/><line x1="16" x2="8" y1="17" y2="17"/><line x1="10" x2="8" y1="9" y2="9"/></svg>
-        </div>
-        
-        <h5 class="text-base font-black font-jakarta tracking-tight text-white mb-2">Bulletins</h5>
-        <p class="text-[10px] font-semibold text-slate-500 uppercase tracking-wider">Consulter & générer</p>
-    </a>
-    
-    <a href="{{ route('annees-scolaires.index') }}" class="nav-card glass-panel p-8 rounded-[2.5rem] text-center relative overflow-hidden group cursor-pointer">
-        <!-- Animated Gradient Border -->
-        <div class="absolute inset-0 rounded-[2.5rem] bg-gradient-to-r from-emerald-500 via-green-500 to-emerald-500 opacity-0 group-hover:opacity-20 transition-opacity duration-500"></div>
-        <div class="absolute top-0 left-1/2 -translate-x-1/2 w-3/4 h-px bg-gradient-to-r from-transparent via-emerald-500 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
-        
-        <!-- Icon -->
-        <div class="nav-icon relative w-16 h-16 mx-auto mb-5 rounded-[1.5rem] bg-gradient-to-br from-emerald-500/15 to-emerald-600/5 flex items-center justify-center border border-emerald-500/20">
-            <div class="absolute inset-0 rounded-[1.5rem] bg-gradient-to-br from-emerald-500/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
-            <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-emerald-400 relative z-10"><rect width="18" height="18" x="3" y="4" rx="2" ry="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/></svg>
-        </div>
-        
-        <h5 class="text-base font-black font-jakarta tracking-tight text-white mb-2">Années</h5>
-        <p class="text-[10px] font-semibold text-slate-500 uppercase tracking-wider">Scolaires</p>
-    </a>
-    
-    <a href="{{ route('matieres.index') }}" class="nav-card glass-panel p-8 rounded-[2.5rem] text-center relative overflow-hidden group cursor-pointer">
-        <!-- Animated Gradient Border -->
-        <div class="absolute inset-0 rounded-[2.5rem] bg-gradient-to-r from-cyan-500 via-blue-500 to-cyan-500 opacity-0 group-hover:opacity-20 transition-opacity duration-500"></div>
-        <div class="absolute top-0 left-1/2 -translate-x-1/2 w-3/4 h-px bg-gradient-to-r from-transparent via-cyan-500 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
-        
-        <!-- Icon -->
-        <div class="nav-icon relative w-16 h-16 mx-auto mb-5 rounded-[1.5rem] bg-gradient-to-br from-cyan-500/15 to-cyan-600/5 flex items-center justify-center border border-cyan-500/20">
-            <div class="absolute inset-0 rounded-[1.5rem] bg-gradient-to-br from-cyan-500/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
-            <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-cyan-400 relative z-10"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
-        </div>
-        
-        <h5 class="text-base font-black font-jakarta tracking-tight text-white mb-2">Matières</h5>
-        <p class="text-[10px] font-semibold text-slate-500 uppercase tracking-wider">Gestion complète</p>
-    </a>
-    
-    <a href="{{ route('documents.index') }}" class="nav-card glass-panel p-8 rounded-[2.5rem] text-center relative overflow-hidden group cursor-pointer">
-        <!-- Animated Gradient Border -->
-        <div class="absolute inset-0 rounded-[2.5rem] bg-gradient-to-r from-amber-500 via-orange-500 to-amber-500 opacity-0 group-hover:opacity-20 transition-opacity duration-500"></div>
-        <div class="absolute top-0 left-1/2 -translate-x-1/2 w-3/4 h-px bg-gradient-to-r from-transparent via-amber-500 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
-        
-        <!-- Icon -->
-        <div class="nav-icon relative w-16 h-16 mx-auto mb-5 rounded-[1.5rem] bg-gradient-to-br from-amber-500/15 to-amber-600/5 flex items-center justify-center border border-amber-500/20">
-            <div class="absolute inset-0 rounded-[1.5rem] bg-gradient-to-br from-amber-500/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
-            <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-amber-400 relative z-10"><path d="M4 20h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.93a2 2 0 0 1-1.66-.9l-.82-1.2A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v11c0 1.1.9 2 2 2Z"/><path d="M14 2v6h6"/><path d="M12 18v-6"/><path d="M9 15h6"/></svg>
-        </div>
-        
-        <h5 class="text-base font-black font-jakarta tracking-tight text-white mb-2">Documents</h5>
-        <p class="text-[10px] font-semibold text-slate-500 uppercase tracking-wider">Fichiers & ressources</p>
-    </a>
+    <!-- Quick Navigation Grid -->
+    <div class="grid grid-cols-2 gap-4">
+        <a href="{{ route('bulletins.index') }}" class="group p-6 rounded-[2rem] bg-[#0f172a]/40 border border-white/5 hover:bg-[#0f172a]/60 hover:border-primary-500/30 transition-all flex flex-col items-center justify-center text-center">
+            <div class="w-16 h-16 mb-4 rounded-2xl bg-primary-500/10 flex items-center justify-center text-primary-400 group-hover:bg-primary-500 group-hover:text-white transition-all duration-300 shadow-lg group-hover:shadow-primary-500/25">
+                <i class="ph ph-file-text text-3xl"></i>
+            </div>
+            <h5 class="font-bold text-white mb-1">Bulletins</h5>
+            <p class="text-xs text-slate-500">Consultation</p>
+        </a>
+
+        <a href="{{ route('annees-scolaires.index') }}" class="group p-6 rounded-[2rem] bg-[#0f172a]/40 border border-white/5 hover:bg-[#0f172a]/60 hover:border-accent-500/30 transition-all flex flex-col items-center justify-center text-center">
+            <div class="w-16 h-16 mb-4 rounded-2xl bg-accent-500/10 flex items-center justify-center text-accent-400 group-hover:bg-accent-500 group-hover:text-white transition-all duration-300 shadow-lg group-hover:shadow-accent-500/25">
+                <i class="ph ph-calendar text-3xl"></i>
+            </div>
+            <h5 class="font-bold text-white mb-1">Années</h5>
+            <p class="text-xs text-slate-500">Scolaires</p>
+        </a>
+
+        <a href="{{ route('matieres.index') }}" class="group p-6 rounded-[2rem] bg-[#0f172a]/40 border border-white/5 hover:bg-[#0f172a]/60 hover:border-amber-500/30 transition-all flex flex-col items-center justify-center text-center">
+            <div class="w-16 h-16 mb-4 rounded-2xl bg-amber-500/10 flex items-center justify-center text-amber-400 group-hover:bg-amber-500 group-hover:text-white transition-all duration-300 shadow-lg group-hover:shadow-amber-500/25">
+                <i class="ph ph-book-open text-3xl"></i>
+            </div>
+            <h5 class="font-bold text-white mb-1">Matières</h5>
+            <p class="text-xs text-slate-500">Gestion</p>
+        </a>
+
+        <a href="{{ route('documents.index') }}" class="group p-6 rounded-[2rem] bg-[#0f172a]/40 border border-white/5 hover:bg-[#0f172a]/60 hover:border-emerald-500/30 transition-all flex flex-col items-center justify-center text-center">
+            <div class="w-16 h-16 mb-4 rounded-2xl bg-emerald-500/10 flex items-center justify-center text-emerald-400 group-hover:bg-emerald-500 group-hover:text-white transition-all duration-300 shadow-lg group-hover:shadow-emerald-500/25">
+                <i class="ph ph-folder text-3xl"></i>
+            </div>
+            <h5 class="font-bold text-white mb-1">Documents</h5>
+            <p class="text-xs text-slate-500">Cloud</p>
+        </a>
+    </div>
 </div>
 @endsection

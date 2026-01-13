@@ -1,19 +1,29 @@
 @extends('layouts.dashboard')
 
-@section('page-title', 'Évaluations')
+@section('title', 'Évaluations - EduTrack')
+
+@section('page-title')
+<div class="flex items-center gap-3">
+    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-rose-500 to-orange-500
+                flex items-center justify-center shadow-lg shadow-rose-500/30
+                ring-1 ring-white/40">
+        <i class="ph ph-exam text-white text-xl"></i>
+    </div>
+    <span class="font-semibold text-white font-jakarta">
+        @role('Eleve')
+            Mes Notes
+        @else
+            Évaluations
+        @endrole
+    </span>
+</div>
+@endsection
 
 @section('content')
-<div class="space-y-6">
+<div class="space-y-6 animate-on-scroll">
     <div class="flex flex-col lg:flex-row lg:justify-between lg:items-center gap-4">
         <div>
-            <h1 class="text-2xl font-bold text-gray-900">
-                @role('Eleve')
-                    Mes Notes
-                @else
-                    Évaluations
-                @endrole
-            </h1>
-            <p class="mt-1 text-sm text-gray-500">
+            <p class="text-slate-400">
                 @role('Eleve')
                     Consultez vos résultats et moyennes
                 @else
@@ -24,19 +34,15 @@
         <div class="flex flex-wrap gap-3">
             @can('view-evaluations')
                 <a href="{{ route('evaluations.export', ['annee_scolaire_id' => $anneeId, 'matiere_id' => $matiereId, 'classe_id' => $classeId]) }}"
-                    class="inline-flex items-center px-4 py-2 border border-gray-300 rounded-md shadow-sm text-sm font-medium text-gray-700 bg-white hover:bg-gray-50">
-                    <svg class="h-5 w-5 mr-2" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3" />
-                    </svg>
+                    class="inline-flex items-center gap-2 px-4 py-2.5 border border-white/10 bg-white/5 rounded-xl text-sm font-medium text-white hover:bg-white/10 transition-all">
+                    <i class="ph ph-download-simple text-lg"></i>
                     Exporter
                 </a>
             @endcan
             @can('create-evaluations')
                 <a href="{{ route('evaluations.create') }}"
-                    class="inline-flex items-center px-4 py-2 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-indigo-600 hover:bg-indigo-700">
-                    <svg class="h-5 w-5 mr-2" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
-                    </svg>
+                    class="group inline-flex items-center gap-2 btn-primary px-5 py-2.5 rounded-xl font-medium transition-all duration-200 hover-glow">
+                    <i class="ph ph-plus group-hover:scale-110 group-hover:rotate-90 transition-transform duration-300"></i>
                     Nouvelle évaluation
                 </a>
             @endcan
@@ -45,12 +51,18 @@
 
     @unlessrole('Eleve')
     <!-- Filters - Visible uniquement pour les rôles autres qu'élève -->
-    <div class="bg-white shadow rounded-lg p-4">
+    <div class="glass-panel rounded-2xl shadow-sm border border-white/5 p-6">
+        <div class="flex items-center justify-between mb-4">
+            <h3 class="text-lg font-semibold text-white font-jakarta flex items-center gap-2">
+                <i class="ph ph-funnel text-xl"></i>
+                Filtres
+            </h3>
+        </div>
         <form method="GET" action="{{ route('evaluations.index') }}" class="flex flex-wrap gap-4 items-end">
             <div>
-                <label for="annee_scolaire_id" class="block text-sm font-medium text-gray-700 mb-1">Année Scolaire</label>
+                <label for="annee_scolaire_id" class="block text-sm font-medium text-slate-400 mb-2">Année Scolaire</label>
                 <select name="annee_scolaire_id" onchange="this.form.submit()"
-                    class="rounded-lg border-gray-300 border bg-gray-50 px-3 py-2 text-sm focus:border-indigo-500 focus:ring-indigo-500">
+                    class="rounded-xl border-0 bg-white/5 text-white ring-1 ring-white/10 px-3 py-2 text-sm focus:ring-2 focus:ring-rose-500 transition-all">
                     <option value="">Toutes les années</option>
                     @foreach($annees as $annee)
                         <option value="{{ $annee->id }}" {{ $anneeId == $annee->id ? 'selected' : '' }}>{{ $annee->intitule }}</option>
@@ -58,9 +70,9 @@
                 </select>
             </div>
             <div>
-                <label for="matiere_id" class="block text-sm font-medium text-gray-700 mb-1">Matière</label>
+                <label for="matiere_id" class="block text-sm font-medium text-slate-400 mb-2">Matière</label>
                 <select name="matiere_id" onchange="this.form.submit()"
-                    class="rounded-lg border-gray-300 border bg-gray-50 px-3 py-2 text-sm focus:border-indigo-500 focus:ring-indigo-500">
+                    class="rounded-xl border-0 bg-white/5 text-white ring-1 ring-white/10 px-3 py-2 text-sm focus:ring-2 focus:ring-rose-500 transition-all">
                     <option value="">Toutes les matières</option>
                     @foreach($matieres as $matiere)
                         <option value="{{ $matiere->id }}" {{ $matiereId == $matiere->id ? 'selected' : '' }}>{{ $matiere->libelle }}</option>
@@ -68,9 +80,9 @@
                 </select>
             </div>
             <div>
-                <label for="classe_id" class="block text-sm font-medium text-gray-700 mb-1">Classe</label>
+                <label for="classe_id" class="block text-sm font-medium text-slate-400 mb-2">Classe</label>
                 <select name="classe_id" onchange="this.form.submit()"
-                    class="rounded-lg border-gray-300 border bg-gray-50 px-3 py-2 text-sm focus:border-indigo-500 focus:ring-indigo-500">
+                    class="rounded-xl border-0 bg-white/5 text-white ring-1 ring-white/10 px-3 py-2 text-sm focus:ring-2 focus:ring-rose-500 transition-all">
                     <option value="">Toutes les classes</option>
                     @foreach($classes as $classe)
                         <option value="{{ $classe->id }}" {{ $classeId == $classe->id ? 'selected' : '' }}>{{ $classe->nom }}</option>
@@ -78,9 +90,9 @@
                 </select>
             </div>
             <div>
-                <label for="periode" class="block text-sm font-medium text-gray-700 mb-1">Période</label>
+                <label for="periode" class="block text-sm font-medium text-slate-400 mb-2">Période</label>
                 <select name="periode" onchange="this.form.submit()"
-                    class="rounded-lg border-gray-300 border bg-gray-50 px-3 py-2 text-sm focus:border-indigo-500 focus:ring-indigo-500">
+                    class="rounded-xl border-0 bg-white/5 text-white ring-1 ring-white/10 px-3 py-2 text-sm focus:ring-2 focus:ring-rose-500 transition-all">
                     <option value="">Toutes les périodes</option>
                     <option value="trimestre1" {{ $periode == 'trimestre1' ? 'selected' : '' }}>Trimestre 1</option>
                     <option value="trimestre2" {{ $periode == 'trimestre2' ? 'selected' : '' }}>Trimestre 2</option>
@@ -97,122 +109,116 @@
         <!-- Vue spécifique pour les élèves - Affichage de leurs notes -->
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             @forelse($evaluations as $evaluation)
-                <div class="bg-white shadow rounded-lg p-6">
-                    <div class="flex justify-between items-start mb-4">
-                        <div>
-                            <h3 class="text-lg font-semibold text-gray-900">{{ $evaluation->titre }}</h3>
-                            <p class="text-sm text-gray-500">{{ $evaluation->matiere->libelle }}</p>
+                <div class="glass-panel rounded-2xl shadow-sm border border-white/5 p-6 hover-lift transition-all">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="w-12 h-12 bg-gradient-to-br from-rose-500/20 to-orange-500/20 rounded-xl flex items-center justify-center border border-rose-500/30">
+                            <i class="ph ph-exam text-rose-400 text-xl"></i>
                         </div>
-                        <span class="px-2 py-1 text-xs rounded-full {{
-                            $evaluation->type === 'examen' ? 'bg-purple-100 text-purple-800' :
-                            ($evaluation->type === 'controle' ? 'bg-blue-100 text-blue-800' : 'bg-gray-100 text-gray-800')
-                        }}">
-                            {{ $evaluation->type_display }}
+                        <span class="px-3 py-1 rounded-full text-xs font-medium bg-blue-500/10 text-blue-400 border border-blue-500/20">
+                            {{ $evaluation->type }}
                         </span>
                     </div>
-
-                    <div class="space-y-3">
-                        <div class="flex justify-between items-center">
-                            <span class="text-sm text-gray-500">Date:</span>
-                            <span class="text-sm font-medium">{{ $evaluation->date_evaluation->format('d/m/Y') }}</span>
-                        </div>
-                        <div class="flex justify-between items-center">
-                            <span class="text-sm text-gray-500">Coefficient:</span>
-                            <span class="text-sm font-medium">{{ $evaluation->coefficient }}</span>
-                        </div>
-                        @if($evaluation->note)
-                            <div class="flex justify-between items-center pt-2 border-t">
-                                <span class="text-sm font-medium text-gray-700">Votre note:</span>
-                                <span class="text-lg font-bold {{ $evaluation->note >= 10 ? 'text-green-600' : 'text-red-600' }}">
-                                    {{ $evaluation->note }}/20
-                                </span>
-                            </div>
-                        @else
-                            <div class="flex justify-between items-center pt-2 border-t">
-                                <span class="text-sm font-medium text-gray-700">Note:</span>
-                                <span class="text-sm text-gray-500">Non saisie</span>
-                            </div>
-                        @endif
+                    <h4 class="font-semibold text-white mb-2">{{ $evaluation->titre }}</h4>
+                    <p class="text-sm text-slate-400 mb-4">{{ $evaluation->matiere->libelle }}</p>
+                    <div class="flex items-center justify-between">
+                        <span class="text-sm text-slate-400">Note</span>
+                        <span class="text-2xl font-bold text-white">{{ $evaluation->note ?? '-' }}/20</span>
                     </div>
                 </div>
             @empty
-                <div class="col-span-full bg-white shadow rounded-lg p-8 text-center">
-                    <div class="text-gray-400 mb-4">
-                        <i class="ph ph-notebook text-4xl"></i>
+                <div class="col-span-3 text-center py-12">
+                    <div class="w-16 h-16 bg-white/5 rounded-2xl flex items-center justify-center mx-auto mb-4">
+                        <i class="ph ph-exam text-3xl text-slate-500"></i>
                     </div>
-                    <h3 class="text-lg font-medium text-gray-900 mb-2">Aucune note disponible</h3>
-                    <p class="text-gray-500">Vos notes apparaîtront ici une fois saisies par vos professeurs.</p>
+                    <p class="text-slate-400 text-lg font-medium">Aucune évaluation</p>
+                    <p class="text-slate-500 text-sm mt-1">Vos notes apparaîtront ici</p>
                 </div>
             @endforelse
         </div>
     @else
-        <!-- Vue pour les autres rôles - Liste complète des évaluations -->
-        <div class="bg-white shadow rounded-lg overflow-hidden">
-            <div class="px-6 py-4 border-b border-gray-200">
-                <div class="flex justify-between items-center">
-                    <h3 class="text-lg font-medium text-gray-900">Liste des évaluations</h3>
-                </div>
+        <!-- Vue pour les professeurs/admin -->
+        <div class="glass-panel rounded-2xl shadow-sm border border-white/5 overflow-hidden">
+            <div class="p-6 border-b border-white/5">
+                <h3 class="text-lg font-semibold text-white font-jakarta">Liste des Évaluations</h3>
+                <p class="text-sm text-slate-400 mt-1">{{ $evaluations->total() }} évaluation(s)</p>
             </div>
-
+            
             <div class="overflow-x-auto">
-                <table class="min-w-full divide-y divide-gray-200">
-                    <thead class="bg-gray-50">
-                        <tr>
-                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Date</th>
-                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Titre</th>
-                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Matière</th>
-                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Classe</th>
-                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Type</th>
-                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Coef.</th>
-                            @canany(['edit-evaluations', 'delete-evaluations'])
-                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Actions</th>
-                            @endcanany
+                <table class="w-full">
+                    <thead>
+                        <tr class="bg-white/5 border-b border-white/5">
+                            <th class="px-6 py-4 text-left text-xs font-semibold text-slate-400 uppercase tracking-wider">Titre</th>
+                            <th class="px-6 py-4 text-left text-xs font-semibold text-slate-400 uppercase tracking-wider">Type</th>
+                            <th class="px-6 py-4 text-left text-xs font-semibold text-slate-400 uppercase tracking-wider">Matière</th>
+                            <th class="px-6 py-4 text-left text-xs font-semibold text-slate-400 uppercase tracking-wider">Classe</th>
+                            <th class="px-6 py-4 text-left text-xs font-semibold text-slate-400 uppercase tracking-wider">Date</th>
+                            <th class="px-6 py-4 text-right text-xs font-semibold text-slate-400 uppercase tracking-wider">Actions</th>
                         </tr>
                     </thead>
-                    <tbody class="bg-white divide-y divide-gray-200">
+                    <tbody class="divide-y divide-white/5">
                         @forelse($evaluations as $evaluation)
-                        <tr>
-                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">{{ $evaluation->date_evaluation->format('d/m/Y') }}</td>
-                            <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">{{ $evaluation->titre }}</td>
-                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">{{ $evaluation->matiere->libelle }}</td>
-                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">{{ $evaluation->classe->nom }}</td>
-                            <td class="px-6 py-4 whitespace-nowrap">
-                                <span class="px-2 py-1 text-xs rounded-full {{
-                                    $evaluation->type === 'examen' ? 'bg-purple-100 text-purple-800' :
-                                    ($evaluation->type === 'controle' ? 'bg-blue-100 text-blue-800' : 'bg-gray-100 text-gray-800')
-                                }}">
-                                    {{ $evaluation->type_display }}
-                                </span>
-                            </td>
-                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">{{ $evaluation->coefficient }}</td>
-                            @canany(['edit-evaluations', 'delete-evaluations'])
-                                <td class="px-6 py-4 whitespace-nowrap text-sm font-medium">
-                                    @can('edit-evaluations')
-                                        <a href="{{ route('evaluations.edit', $evaluation->id) }}" class="text-indigo-600 hover:text-indigo-900 mr-3">Modifier</a>
-                                    @endcan
-                                    @can('delete-evaluations')
-                                        <form method="POST" action="{{ route('evaluations.destroy', $evaluation->id) }}" class="inline" onsubmit="return confirm('Êtes-vous sûr de vouloir supprimer cette évaluation ?')">
-                                            @csrf
-                                            @method('DELETE')
-                                            <button type="submit" class="text-red-600 hover:text-red-900">Supprimer</button>
-                                        </form>
-                                    @endcan
+                            <tr class="hover:bg-white/5 transition-colors group">
+                                <td class="px-6 py-4">
+                                    <span class="font-medium text-white">{{ $evaluation->titre }}</span>
                                 </td>
-                            @endcanany
-                        </tr>
+                                <td class="px-6 py-4">
+                                    <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-rose-500/10 text-rose-400 border border-rose-500/20">
+                                        {{ $evaluation->type }}
+                                    </span>
+                                </td>
+                                <td class="px-6 py-4 text-sm text-slate-300">
+                                    {{ $evaluation->matiere->libelle ?? '-' }}
+                                </td>
+                                <td class="px-6 py-4 text-sm text-slate-300">
+                                    {{ $evaluation->classe->nom ?? '-' }}
+                                </td>
+                                <td class="px-6 py-4 text-sm text-slate-400">
+                                    {{ $evaluation->date_evaluation ? $evaluation->date_evaluation->format('d/m/Y') : '-' }}
+                                </td>
+                                <td class="px-6 py-4 text-right">
+                                    <div class="flex items-center justify-end gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+                                        <a href="{{ route('evaluations.show', $evaluation) }}"
+                                           class="p-2 text-slate-400 hover:text-blue-400 hover:bg-blue-500/10 rounded-lg transition-colors"
+                                           data-tooltip="Voir">
+                                            <i class="ph ph-eye text-lg"></i>
+                                        </a>
+                                        @can('update-evaluations')
+                                            <a href="{{ route('evaluations.edit', $evaluation) }}"
+                                               class="p-2 text-slate-400 hover:text-amber-400 hover:bg-amber-500/10 rounded-lg transition-colors"
+                                               data-tooltip="Modifier">
+                                                <i class="ph ph-pencil-simple text-lg"></i>
+                                            </a>
+                                        @endcan
+                                    </div>
+                                </td>
+                            </tr>
                         @empty
-                        <tr>
-                            <td colspan="7" class="px-6 py-4 text-center text-gray-500">Aucune évaluation trouvée</td>
-                        </tr>
+                            <tr>
+                                <td colspan="6" class="px-6 py-12 text-center">
+                                    <div class="flex flex-col items-center justify-center">
+                                        <div class="w-16 h-16 bg-white/5 rounded-2xl flex items-center justify-center mb-4">
+                                            <i class="ph ph-exam text-3xl text-slate-500"></i>
+                                        </div>
+                                        <p class="text-slate-400 text-lg font-medium">Aucune évaluation</p>
+                                        <p class="text-slate-500 text-sm mt-1">Créez votre première évaluation</p>
+                                    </div>
+                                </td>
+                            </tr>
                         @endforelse
                     </tbody>
                 </table>
             </div>
 
-            <div class="px-6 py-4 border-t border-gray-200">
-                {{ $evaluations->links() }}
-            </div>
+            @if($evaluations->hasPages())
+                <div class="px-6 py-4 border-t border-white/5">
+                    {{ $evaluations->links() }}
+                </div>
+            @endif
         </div>
     @endrole
 </div>
 @endsection
+
+@push('scripts')
+@include('js.dashboard-enhancements')
+@endpush
